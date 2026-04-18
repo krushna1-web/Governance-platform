@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SARTHI - Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#a2fe00",
+                      "primary-dim": "#98ee00",
+                      "on-error-container": "#ffd2c8",
+                      "surface-container-highest": "#262528",
+                      "on-tertiary-container": "#5d5900",
+                      "tertiary-container": "#f9f05a",
+                      "on-surface-variant": "#adaaad",
+                      "on-background": "#f9f5f8",
+                      "on-primary": "#3f6600",
+                      "primary": "#ddffaf",
+                      "surface": "#0e0e10",
+                      "on-primary-fixed": "#2b4900",
+                      "on-tertiary-fixed-variant": "#686300",
+                      "tertiary": "#fffade",
+                      "surface-container-high": "#1f1f22",
+                      "surface-variant": "#262528",
+                      "surface-tint": "#ddffaf",
+                      "inverse-on-surface": "#565457",
+                      "error": "#ff7351",
+                      "error-dim": "#d53d18",
+                      "surface-container-lowest": "#000000",
+                      "secondary-dim": "#cede55",
+                      "on-surface": "#f9f5f8",
+                      "on-error": "#450900",
+                      "primary-fixed": "#a2fe00",
+                      "secondary-fixed-dim": "#cede55",
+                      "tertiary-fixed-dim": "#ebe14d",
+                      "inverse-primary": "#416a00",
+                      "on-secondary-fixed": "#3c4300",
+                      "secondary": "#dcec62",
+                      "on-primary-container": "#395d00",
+                      "tertiary-dim": "#ebe14d",
+                      "on-secondary-container": "#f5ffa3",
+                      "on-primary-fixed-variant": "#406800",
+                      "surface-dim": "#0e0e10",
+                      "surface-bright": "#2c2c2f",
+                      "on-secondary": "#4e5700",
+                      "on-tertiary": "#666100",
+                      "surface-container": "#19191c",
+                      "surface-container-low": "#131315",
+                      "on-secondary-fixed-variant": "#576100",
+                      "secondary-fixed": "#dcec62",
+                      "on-tertiary-fixed": "#4a4600",
+                      "tertiary-fixed": "#f9f05a",
+                      "outline": "#767577",
+                      "error-container": "#b92902",
+                      "outline-variant": "#48474a",
+                      "primary-fixed-dim": "#98ee00",
+                      "secondary-container": "#5a6400",
+                      "background": "#0e0e10",
+                      "inverse-surface": "#fcf8fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Space Grotesk"],
+                      "body": ["Manrope"],
+                      "label": ["Space Grotesk"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e0e10;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(162, 254, 0, 0.03) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23ffffff15' /%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface antialiased pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-zinc-950/60 backdrop-blur-xl border-b border-[#48474a]/15 shadow-[0_0_20px_rgba(162,254,0,0.05)] flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg overflow-hidden border border-primary-container/30">
+<img alt="Profile" data-alt="Futuristic portrait of a citizen with cybernetic details and glowing lime green highlights on dark clothing" src="logo.png"/>
+</div>
+<h1 class="text-xl font-bold text-[#a2fe00] tracking-tighter font-headline">SARTHI</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-[#a2fe00] font-['Space_Grotesk'] tracking-wider uppercase text-sm font-bold" href="#">DASHBOARD</a>
+<a class="text-zinc-400 font-['Space_Grotesk'] tracking-wider uppercase text-sm hover:text-[#ddffaf] transition-colors" href="#">ASSISTANT</a>
+<a class="text-zinc-400 font-['Space_Grotesk'] tracking-wider uppercase text-sm hover:text-[#ddffaf] transition-colors" href="#">PERMITS</a>
+<a class="text-zinc-400 font-['Space_Grotesk'] tracking-wider uppercase text-sm hover:text-[#ddffaf] transition-colors" href="#">PROFILE</a>
+</nav>
+<button class="hover:bg-zinc-800/50 transition-colors p-2 rounded-lg group">
+<span class="material-symbols-outlined text-primary group-active:scale-95 duration-150" data-icon="settings_input_component">settings_input_component</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto space-y-12 mb-12">
+<!-- Welcome Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<p class="font-label text-primary tracking-[0.2em] text-xs uppercase">Command Center Alpha</p>
+<h2 class="font-headline text-4xl md:text-6xl font-bold tracking-tight">Welcome, Citizen <span class="text-primary-container">X-042</span></h2>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant/10">
+<div class="w-2 h-2 bg-primary-container rounded-full animate-pulse shadow-[0_0_8px_#a2fe00]"></div>
+<div class="text-sm">
+<p class="text-on-surface-variant font-label text-[10px] uppercase tracking-widest">System Status</p>
+<p class="font-headline font-bold">ALL SYSTEMS NOMINAL</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Active Permits: Large Card (Glassmorphic) -->
+<section class="md:col-span-8 space-y-4">
+<h3 class="font-label text-sm tracking-[0.1em] uppercase text-zinc-400">Active Permit Applications</h3>
+<div class="grid grid-cols-1 gap-4">
+<!-- Permit 1 -->
+<div class="bg-surface-variant/40 backdrop-blur-xl p-6 rounded-xl border border-outline-variant/20 shadow-2xl relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="font-headline text-xl font-bold mb-1">Orbital Zone Residence Permit</h4>
+<p class="text-zinc-400 text-sm">ID: PRMT-2024-QX9</p>
+</div>
+<span class="bg-primary-container/10 text-primary-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest border border-primary-container/20 uppercase">Under Review</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label">
+<span class="text-zinc-400">VERIFICATION PROGRESS</span>
+<span class="text-primary-container">75%</span>
+</div>
+<div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container shadow-[0_0_10px_rgba(162,254,0,0.5)]" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<!-- Permit 2 -->
+<div class="bg-surface-variant/40 backdrop-blur-xl p-6 rounded-xl border border-outline-variant/20 shadow-2xl relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary-container"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="font-headline text-xl font-bold mb-1">Atmospheric Research License</h4>
+<p class="text-zinc-400 text-sm">ID: LIC-2024-V40</p>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest border border-tertiary-container/20 uppercase">Awaiting Data</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label">
+<span class="text-zinc-400">VERIFICATION PROGRESS</span>
+<span class="text-tertiary-container">32%</span>
+</div>
+<div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container shadow-[0_0_10px_rgba(249,240,90,0.3)]" style="width: 32%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="md:col-span-4 space-y-4">
+<h3 class="font-label text-sm tracking-[0.1em] uppercase text-zinc-400">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10 hover:border-primary-container/40 transition-all group flex flex-col items-center text-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-3xl group-hover:scale-110 transition-transform" data-icon="badge">badge</span>
+<span class="font-label text-[10px] font-bold tracking-widest uppercase">Renew ID</span>
+</button>
+<button class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10 hover:border-primary-container/40 transition-all group flex flex-col items-center text-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-3xl group-hover:scale-110 transition-transform" data-icon="edit_document">edit_document</span>
+<span class="font-label text-[10px] font-bold tracking-widest uppercase">Apply Permit</span>
+</button>
+<button class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10 hover:border-primary-container/40 transition-all group flex flex-col items-center text-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-3xl group-hover:scale-110 transition-transform" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label text-[10px] font-bold tracking-widest uppercase">Pay Levies</span>
+</button>
+<button class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10 hover:border-primary-container/40 transition-all group flex flex-col items-center text-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-3xl group-hover:scale-110 transition-transform" data-icon="help_center">help_center</span>
+<span class="font-label text-[10px] font-bold tracking-widest uppercase">Assistance</span>
+</button>
+</div>
+<!-- Notification / Alert -->
+<div class="mt-8 bg-error/10 border border-error/20 p-4 rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<div>
+<p class="font-headline font-bold text-sm text-on-surface">Compliance Warning</p>
+<p class="text-xs text-zinc-400 mt-1">Biometric update required for Sector 7 access by standard rotation 14.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- System Updates Section -->
+<section class="space-y-6">
+<div class="flex justify-between items-center border-b border-outline-variant/10 pb-4">
+<h3 class="font-headline text-2xl font-bold">Planetary Bulletins</h3>
+<button class="text-primary-container font-label text-[10px] font-bold tracking-widest uppercase hover:underline">View Archive</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="group cursor-pointer">
+<div class="aspect-video rounded-xl overflow-hidden mb-4 border border-outline-variant/10">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-tech glowing city at night viewed from space with neon grid lines and satellites in orbit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_GHsTwt0bBFj7GozL4ATwoSLhgDP7ya6VosNyCIbFCFuFVR2wva-uXIPkI2ukjys00CwgM4bTNZzDK9jB0LgYwlebDEOeU43UbikaV7IjAuqyMbemKoEGyRVrjn6Ur6i6607DKmRYN45mur8wWWR6ex79w4i9z5vkUq-Lasb_6VigwiBohbGXzXjeLFLlvFO5V8_uitHkVGUcTMBgNyyFnlk5KXxPwdT_OuM4X1GXQazymggSHua0cN9W_58l0DQQWX0bca28eSI"/>
+</div>
+<p class="font-label text-[10px] text-primary tracking-widest mb-1 uppercase">Infrastructure</p>
+<h4 class="font-headline font-bold leading-tight group-hover:text-primary-container transition-colors">Sector 4 Gravity Grid Upgrade Scheduled</h4>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-video rounded-xl overflow-hidden mb-4 border border-outline-variant/10">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic solar farm on a desert planet with multiple suns in the sky and glowing lime energy beams" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzoFBZLNbBAxjdymXh_FQM7Qu7lm-kIQ7Ko_RqPin_3b7ar-q6DWrHyd3BmA-8MQYHncHXNBVJQkjI0t5bZgqicvHqgm2voZIZeayNvql9KruqjGdQMuZOjMbg_J6ZI27TNS_MnEP9VXtclSTNxemmZxtOaLSKXUYaNuEGQL9eT1SD6QV3E_DWzxmQm6auTyHbeXRvhqPVzJuMNlgl1T8YCAroxSPQscZIMx3gc9zHI6Yndxk5OgqoDF4sBul4t5zxbpGPJq7YfKk"/>
+</div>
+<p class="font-label text-[10px] text-primary tracking-widest mb-1 uppercase">Policy</p>
+<h4 class="font-headline font-bold leading-tight group-hover:text-primary-container transition-colors">New Carbon Credits Distribution Protocol</h4>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-video rounded-xl overflow-hidden mb-4 border border-outline-variant/10">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of a high-tech circuit board with glowing lime green pulse lights and glass components" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYgEI_4gJHoasV9dMTNiiWwQATynD_lua0mqSJJmCwmQw1kwiPHOrkxVKPQBRG9lerj0JuHNwBQ-JD09RCUh8YEjokOkq7B2w7ENMBIsVYtm2ZiLxRLwmWyka3mKN4nLmAgMM4DMc3i8pbnbh1Eh5ZX1m0gere6fB6gfTmZ-zqHVKwg4A546kgvmn2LxYi8db0sRjof-qqYHDd8oKPAIqPAn99WO675Iiog7eZNdedfd4c4X-2kC_VKnHLIEb8E4sl5sHjqeSCzGA"/>
+</div>
+<p class="font-label text-[10px] text-primary tracking-widest mb-1 uppercase">Security</p>
+<h4 class="font-headline font-bold leading-tight group-hover:text-primary-container transition-colors">Biometric Encryption Keys Enhanced</h4>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-zinc-950/80 backdrop-blur-2xl border-t border-[#48474a]/20 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] flex justify-around items-center h-20 pb-safe w-full px-4">
+<div class="flex flex-col items-center justify-center text-[#a2fe00] bg-[#a2fe00]/10 rounded-lg py-1 px-3 shadow-[inset_0_0_8px_rgba(162,254,0,0.2)]">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-[0.1em]">DASHBOARD</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-70 hover:text-[#ddffaf] transition-all">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-[0.1em]">ASSISTANT</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-70 hover:text-[#ddffaf] transition-all">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-[0.1em]">PERMITS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-70 hover:text-[#ddffaf] transition-all">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-[0.1em]">PROFILE</span>
+</div>
+</nav>
+<script src="app.js"></script>
+</body></html>

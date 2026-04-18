@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nova Assistant | Nova Citizen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#262528",
+                    "on-secondary-container": "#f5ffa3",
+                    "outline-variant": "#48474a",
+                    "surface": "#0e0e10",
+                    "tertiary-dim": "#ebe14d",
+                    "inverse-surface": "#fcf8fb",
+                    "surface-dim": "#0e0e10",
+                    "error-dim": "#d53d18",
+                    "surface-tint": "#ddffaf",
+                    "tertiary-fixed-dim": "#ebe14d",
+                    "secondary-container": "#5a6400",
+                    "inverse-on-surface": "#565457",
+                    "secondary": "#dcec62",
+                    "on-tertiary": "#666100",
+                    "primary-dim": "#98ee00",
+                    "error-container": "#b92902",
+                    "primary-fixed": "#a2fe00",
+                    "outline": "#767577",
+                    "secondary-fixed": "#dcec62",
+                    "on-surface": "#f9f5f8",
+                    "on-tertiary-container": "#5d5900",
+                    "background": "#0e0e10",
+                    "on-primary-fixed-variant": "#406800",
+                    "surface-bright": "#2c2c2f",
+                    "on-secondary-fixed-variant": "#576100",
+                    "surface-container-lowest": "#000000",
+                    "primary-container": "#a2fe00",
+                    "secondary-dim": "#cede55",
+                    "on-primary": "#3f6600",
+                    "on-tertiary-fixed": "#4a4600",
+                    "surface-container-low": "#131315",
+                    "surface-container": "#19191c",
+                    "on-background": "#f9f5f8",
+                    "on-surface-variant": "#adaaad",
+                    "tertiary-fixed": "#f9f05a",
+                    "secondary-fixed-dim": "#cede55",
+                    "on-secondary-fixed": "#3c4300",
+                    "surface-container-high": "#1f1f22",
+                    "tertiary": "#fffade",
+                    "on-tertiary-fixed-variant": "#686300",
+                    "inverse-primary": "#416a00",
+                    "on-error-container": "#ffd2c8",
+                    "on-secondary": "#4e5700",
+                    "primary": "#ddffaf",
+                    "on-primary-container": "#395d00",
+                    "tertiary-container": "#f9f05a",
+                    "primary-fixed-dim": "#98ee00",
+                    "on-error": "#450900",
+                    "error": "#ff7351",
+                    "on-primary-fixed": "#2b4900",
+                    "surface-container-highest": "#262528"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e10;
+            color: #f9f5f8;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+        .starlight-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+        .glass-panel {
+            background: rgba(38, 37, 40, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .message-glow {
+            box-shadow: 0 0 15px rgba(162, 254, 0, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background selection:bg-primary-container selection:text-on-primary-container">
+<div class="starlight-bg"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-stone-950/60 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(163,255,0,0.05)] flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high ring-1 ring-white/10">
+<img class="w-full h-full object-cover" data-alt="minimalist user profile avatar silhouette against a dark cosmic background with soft neon lighting" src="logo.png"/>
+</div>
+<h1 class="text-xl font-bold tracking-tighter text-lime-400 font-['Space_Grotesk'] tracking-widest uppercase">SARTHI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-white/5 transition-colors active:scale-95 duration-150 p-2 rounded-lg text-stone-400">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-32 px-4 md:px-8 max-w-5xl mx-auto min-h-screen flex flex-col">
+<!-- AI Identity Section -->
+<div class="mb-12 mt-8">
+<div class="flex items-center gap-6 mb-4">
+<div class="w-16 h-16 rounded-lg bg-primary-container flex items-center justify-center shadow-[0_0_20px_rgba(162,254,0,0.3)]">
+<span class="material-symbols-outlined text-on-primary-container text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<span class="font-label text-[10px] tracking-[0.2em] text-primary uppercase font-bold">SYSTEM ACTIVE</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight">SARTHI</h2>
+</div>
+</div>
+<p class="text-on-surface-variant max-w-xl font-body leading-relaxed">
+                Your direct interface to the planetary administrative core. How can I facilitate your citizenship duties today?
+            </p>
+</div>
+<!-- Chat History -->
+<div class="flex-grow flex flex-col gap-8 mb-12">
+<!-- User Message -->
+<div class="flex flex-col items-end gap-2 max-w-[85%] self-end">
+<div class="bg-surface-container-highest px-6 py-4 rounded-xl rounded-tr-none border-r-2 border-primary/20">
+<p class="text-on-surface font-body">I need to check the status of my residential permit for District 7.</p>
+</div>
+<span class="font-label text-[9px] text-stone-600 tracking-widest uppercase">SENT • 10:42 AM</span>
+</div>
+<!-- AI Message -->
+<div class="flex flex-col items-start gap-2 max-w-[85%]">
+<div class="glass-panel px-6 py-4 rounded-xl rounded-tl-none border-l-2 border-primary message-glow">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label text-[10px] text-primary font-bold tracking-widest uppercase">Verified Response</span>
+</div>
+<p class="text-on-surface font-body leading-relaxed mb-4">
+                        Scanning administrative records for <span class="text-primary font-medium">District 7</span>. I have located Permit #NC-772-B. 
+                    </p>
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-stone-400">description</span>
+<div>
+<p class="text-[11px] font-label text-stone-500 uppercase">Current Status</p>
+<p class="text-sm font-headline text-on-surface font-bold">PENDING APPROVAL</p>
+</div>
+</div>
+<div class="h-1 w-24 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+</div>
+</div>
+<span class="font-label text-[9px] text-stone-600 tracking-widest uppercase">NOVA CORE • JUST NOW</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end gap-2 max-w-[85%] self-end">
+<div class="bg-surface-container-highest px-6 py-4 rounded-xl rounded-tr-none border-r-2 border-primary/20">
+<p class="text-on-surface font-body">Can I expedite this process?</p>
+</div>
+<span class="font-label text-[9px] text-stone-600 tracking-widest uppercase">SENT • 10:43 AM</span>
+</div>
+<!-- AI Message with Actionable Chips -->
+<div class="flex flex-col items-start gap-2 max-w-[85%]">
+<div class="glass-panel px-6 py-4 rounded-xl rounded-tl-none border-l-2 border-primary message-glow">
+<p class="text-on-surface font-body leading-relaxed">
+                        Expedited processing is available for a priority fee of 50 NC Credits. Alternatively, you can provide additional verification documents to trigger an automatic review.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-2 mt-2">
+<button class="bg-surface-container-high hover:bg-surface-bright text-on-surface-variant py-2 px-4 rounded-full text-xs font-label tracking-wide border border-outline-variant/20 transition-all">
+                        Pay Priority Fee
+                    </button>
+<button class="bg-surface-container-high hover:bg-surface-bright text-on-surface-variant py-2 px-4 rounded-full text-xs font-label tracking-wide border border-outline-variant/20 transition-all">
+                        Upload Documents
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar & Input -->
+<div class="fixed bottom-20 w-full px-4 md:px-8 pb-4 z-40 bg-gradient-to-t from-background via-background/90 to-transparent">
+<div class="max-w-5xl mx-auto space-y-4">
+<!-- Quick Action Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide no-scrollbar">
+<button class="flex-shrink-0 bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full border border-outline-variant/10 text-xs font-label font-bold tracking-widest hover:bg-surface-bright transition-all">
+                    CHECK PERMIT STATUS
+                </button>
+<button class="flex-shrink-0 bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full border border-outline-variant/10 text-xs font-label font-bold tracking-widest hover:bg-surface-bright transition-all">
+                    RENEW ID
+                </button>
+<button class="flex-shrink-0 bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full border border-outline-variant/10 text-xs font-label font-bold tracking-widest hover:bg-surface-bright transition-all">
+                    HELP WITH FORMS
+                </button>
+</div>
+<!-- Glowing Input Field -->
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-primary-container/20 blur opacity-50 group-focus-within:opacity-100 transition duration-300 rounded-xl"></div>
+<div class="relative flex items-center bg-surface-container-low rounded-xl border border-outline-variant/15 group-focus-within:border-primary-container/50 overflow-hidden">
+<input class="w-full bg-transparent border-none text-on-surface placeholder:text-stone-600 font-headline tracking-widest px-6 py-5 focus:ring-0" placeholder="QUERY NOVA CORE..." type="text"/>
+<div class="pr-4 flex gap-2">
+<button class="p-2 text-stone-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="bg-primary-container text-on-primary-container p-2 rounded-lg hover:bg-primary transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-stone-950/80 backdrop-blur-2xl border-t border-white/5 shadow-[0_-4px_24px_rgba(0,0,0,0.8)] flex justify-around items-center h-20 px-4 pb-safe w-full">
+<a class="flex flex-col items-center justify-center text-stone-500 hover:text-stone-300 hover:text-lime-200 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-widest uppercase mt-1">DASHBOARD</span>
+</a>
+<a class="flex flex-col items-center justify-center text-lime-400 bg-lime-400/10 rounded-lg py-1 px-3 shadow-[inset_0_0_8px_rgba(163,255,0,0.2)] hover:text-lime-200 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-widest uppercase mt-1">ASSISTANT</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 hover:text-stone-300 hover:text-lime-200 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-widest uppercase mt-1">PERMITS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 hover:text-stone-300 hover:text-lime-200 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-widest uppercase mt-1">PROFILE</span>
+</a>
+</nav>
+<script src="app.js"></script>
+</body></html>
